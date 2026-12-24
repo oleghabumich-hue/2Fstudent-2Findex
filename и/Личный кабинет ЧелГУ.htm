@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><meta name="csrf-token-name" content="csrftoken">
+<meta name="csrf-token-value" content="18f42f19f5f19958ee121e2a78f8ab11692c0f823b18f09bc63118e7cb0ebcfd88a0eb80859fdf59">
+<meta name="hmac-token-name" content="Ajax-Token">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+                <link rel="manifest" href="https://lk.csu.ru/">
+        <link rel="icon" href="https://lk.csu.ru/">
+    
+    <title>
+        Личный кабинет ЧелГУ    </title>
+
+    <link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/bootstrap_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/kv-grid.min_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/bootstrap-dialog-bs4.min_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/jquery.resizableColumns.min_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/all.min_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/font-awesome.min_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/utils_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/bootstrap-datetimepicker.min_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/mobile_friendly_tables_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/style_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/main_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/new_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/nav_bar_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/logo_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/ajaxBtnManager_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/submitBtnManager_6XiB.css" rel="stylesheet">
+<link href="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/activeform.min_6XiB.css" rel="stylesheet">
+<script charset="utf-8" src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/67c189c39c657e0250b92da7_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/dialog.min_6XiB.js"></script>
+<script>var krajeeDialogDefaults_d92bf583 = {"alert":{"type":"type-info","title":"Информация","buttonLabel":"<span class=\"fas fa-check\"></span> Ok"},"confirm":{"type":"type-warning","title":"Подтверждение","btnOKClass":"btn-warning","btnOKLabel":"<span class=\"fas fa-check\"></span> Ok","btnCancelLabel":"<span class=\"fas fa-ban\"></span>  Отмена"},"prompt":{"draggable":false,"title":"Информация","buttons":[{"label":"Отмена","icon":"fas fa-ban","cssClass":"btn-outline-secondary"},{"label":"Ok","icon":"fas fa-check","cssClass":"btn-primary"}],"closable":false},"dialog":{"draggable":true,"title":"Информация","buttons":[{"label":"Отмена","icon":"fas fa-ban","cssClass":"btn-outline-secondary"},{"label":"Ok","icon":"fas fa-check","cssClass":"btn-primary"}]}};
+var krajeeDialog_e48a4427 = {"id":"w1"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_e48a4427,krajeeDialogDefaults_d92bf583);
+var krajeeDialog_ead3f524 = {"id":"w3"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_ead3f524,krajeeDialogDefaults_d92bf583);
+var krajeeDialog_f8382620 = {"id":"w5"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_f8382620,krajeeDialogDefaults_d92bf583);
+var krajeeDialog_f6619723 = {"id":"w7"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_f6619723,krajeeDialogDefaults_d92bf583);
+var krajeeDialog_dcee8129 = {"id":"w9"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_dcee8129,krajeeDialogDefaults_d92bf583);
+var krajeeDialog_142e1351 = {"id":"w11"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_142e1351,krajeeDialogDefaults_d92bf583);
+var krajeeDialog_1a77a252 = {"id":"w13"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_1a77a252,krajeeDialogDefaults_d92bf583);
+var krajeeDialog_089c7156 = {"id":"w15"};
+var krajeeDialog=new KrajeeDialog(true,krajeeDialog_089c7156,krajeeDialogDefaults_d92bf583);
+var alertErrorMessageForAjaxBtnManager = "Возникла ошибка сохранения формы. Обратитесь к администратору.";</script>    <meta name="csrf-param" content="_csrf">
+<meta name="csrf-token" content="A6mlCDcPxwY9KegTGP87rzdKjMhrwBnwJFnguOEN6Q1amOZmTjeuU1ZkvGF1jxbFBi2hqV-pc8NiHYbgkXzcag==">
+
+    <style></style><style type="text/css">span.im-caret {
+    -webkit-animation: 1s blink step-end infinite;
+    animation: 1s blink step-end infinite;
+}
+
+@keyframes blink {
+    from, to {
+        border-right-color: black;
+    }
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+@-webkit-keyframes blink {
+    from, to {
+        border-right-color: black;
+    }
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+span.im-static {
+    color: grey;
+}
+
+div.im-colormask {
+    display: inline-block;
+    border-style: inset;
+    border-width: 2px;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+div.im-colormask > input {
+    position: absolute;
+    display: inline-block;
+    background-color: transparent;
+    color: transparent;
+    -webkit-appearance: caret;
+    -moz-appearance: caret;
+    appearance: caret;
+    border-style: none;
+    left: 0; /*calculated*/
+}
+
+div.im-colormask > input:focus {
+    outline: none;
+}
+
+div.im-colormask > input::-moz-selection{
+    background: none;
+}
+
+div.im-colormask > input::selection{
+    background: none;
+}
+div.im-colormask > input::-moz-selection{
+    background: none;
+}
+
+div.im-colormask > div {
+    color: black;
+    display: inline-block;
+    width: 100px; /*calculated*/
+}</style><style>.chat-file-uploader{display:none}.chat-file-uploader input[type=file]{opacity:0;position:absolute;z-index:-1}.chat-file-uploader input:focus+label{outline:2px solid}.chat-file-uploader .remove-btn,.chat-file-uploader .upload-file-name{display:none}.chat-file-uploader p{color:tomato;display:none}</style><style>.search-form input,.search-form select{background:gray;border:none;border-radius:3px;color:#fff;font-size:14px;margin-bottom:10px;padding:10px;width:100%}</style></head>
+
+<body><noscript><img src="/926db7c3b1602d2b5f2180477241a8e3.gif" width="0" height="0" alt="" /></noscript>
+
+    <div class="d-none">
+        <form id="client-error-receiver" class="form-vertical kv-form-bs4" action="/client-error-receiver" method="post" role="form">
+<input type="hidden" name="_csrf" value="A6mlCDcPxwY9KegTGP87rzdKjMhrwBnwJFnguOEN6Q1amOZmTjeuU1ZkvGF1jxbFBi2hqV-pc8NiHYbgkXzcag=="><div class="form-group highlight-addon field-clienterrorreceiver-error_message">
+
+
+<input type="hidden" id="clienterrorreceiver-error_message" class="form-control" name="ClientErrorReceiver[error_message]" value="">
+
+<div class="invalid-feedback"></div>
+
+</div><input name="csrftoken" value="18f42f19f5f19958ee121e2a78f8ab11692c0f823b18f09bc63118e7cb0ebcfd88a0eb80859fdf59" type="hidden"></form>    </div>
+
+        
+    
+    <nav class="navbar navbar-light portal-navbar container nav-bar-background-color navbar-expand-md">
+        
+                            
+                                                                <a class="navbar-brand li-like-padding" href="https://lk.csu.ru/student/index?_referrer=%2Fstudent%2Fgrade">На главную</a>                    
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#user-tabs" aria-controls="user-tabs" aria-expanded="false">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse collapse-border" id="user-tabs">
+            <ul class="nav navbar-nav ml-auto">
+                                                            <li class="nav-item">
+                            <a class="nav-link" href="https://lk.csu.ru/?_referrer=%2Fstudent%2Fgrade">Ермолаев Александр Андреевич</a>                        </li>
+
+                        <li class="nav-item dropdown-divider"></li>
+                    
+                                            <li class="nav-item dropdown">
+                            <a class="dropdown-toggle nav-bar-background-color nav-link" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-toggle="dropdown">Язык</a>
+                            <ul class="dropdown-menu nav-bar-background-color">
+                                                                    <li class="nav-bar-background-color">
+                                        <a href="https://lk.csu.ru/site/set-locale?language=ru&amp;_referrer=%2Fstudent%2Fgrade">Русский (РФ)</a>                                    </li>
+                                                            </ul>
+                        </li>
+
+                        <li class="nav-item  dropdown-divider"></li>
+                    
+                                            <li class="nav-item dropdown">
+                            <a class="dropdown-toggle nav-bar-background-color nav-link" href="#" role="button" aria-haspopup="true" aria-expanded="false" data-toggle="dropdown">Настройки</a>
+                            <ul class="dropdown-menu nav-bar-background-color">
+                                <li class="nav-bar-background-color">
+                                    <a href="https://lk.csu.ru/user/sign-in/change-password?_referrer=%2Fstudent%2Fgrade">Сменить пароль</a>                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown-divider"></li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://lk.csu.ru/user/sign-in/logout?_referrer=%2Fstudent%2Fgrade">Выход</a>                    </li>
+                            </ul>
+        </div>
+    </nav>
+
+    
+    
+<div id="wrapper">
+    <div class="content" id="content-main">
+        <div class="container">
+            <div class="site-index content">
+                <div class="body-content">
+                    
+                    
+                    
+<div class="site-index" id="grade-main-page">
+    <div class="body-content">
+            </div>
+
+    <div class="body-content">
+        <h3>
+            Сведения об успеваемости
+        </h3>
+
+        <div class="grade-widget">
+    <div class="grade-header">
+                    <h4 class="block-header-title"><strong>Специальность:</strong> Экономика</h4>
+            <br>
+            </div>
+
+    <div class="grade-body">
+                                <div id="gc-0" class="grade-container active">
+                <ul id="grade-tabs-0" class="nav nav-tabs">
+                                                <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#tab-0-0">Первый семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                                                        <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tab-0-1">Второй семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                                                                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tab-0-2">Третий семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                                                                                                <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tab-0-3">Четвертый семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                                                                                                                                                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tab-0-4">Пятый семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                                                                                                                    <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tab-0-5">Шестой семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                                                                                                                                                            <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tab-0-6">Седьмой семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#tab-0-7">Восьмой семестр</a>
+                            </li>
+                                                                                                                                                                                                                                                        </ul>
+
+                <div id="tab-content-0" class="tab-content" style="border: 0">
+                                                <div id="tab-0-0" class="tab-pane fade in active show">
+                                
+                                <div id="w0" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_1d3eca75" data-krajee-ps="ps_w0_container"><div class="rc-handle-container" style="width: 1050px;"><div class="rc-handle" style="left: 50.2666px; height: 34.9333px;"></div><div class="rc-handle" style="left: 531.1px; height: 34.9333px;"></div><div class="rc-handle" style="left: 772.25px; height: 34.9333px;"></div><div class="rc-handle" style="left: 868.783px; height: 34.9333px;"></div><div class="rc-handle" style="left: 905.883px; height: 34.9333px;"></div><div class="rc-handle" style="left: 957.1px; height: 34.9333px;"></div></div><div id="w0-container" class="table-responsive kv-grid-container"><table id="grade_table-1" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w0">
+<tr><th class="kv-align-center kv-align-middle" style="width: 4.76%;" data-col-seq="0">#</th><th data-col-seq="1" style="width: 45.82%;">Предмет</th><th data-col-seq="2" style="width: 22.98%;">Вид контроля</th><th data-col-seq="3" style="width: 9.2%;">Оценка</th><th data-col-seq="4" style="width: 3.53%;">ЗЕТ</th><th data-col-seq="5" style="width: 4.88%;">Часы</th><th data-col-seq="6" style="width: 8.82%;">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w0" data-key="0"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">1</td><td class="w0" data-col-seq="1">Безопасность жизнедеятельности</td><td class="w0" data-col-seq="2">Зачет</td><td class="w0" data-col-seq="3">Зачтено</td><td class="w0" data-col-seq="4">3</td><td class="w0" data-col-seq="5">108</td><td class="w0" data-col-seq="6">24.12.2026</td></tr>
+<tr class="font-weight-bold w0" data-key="1"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">2</td><td class="w0" data-col-seq="1">Введение в специальность</td><td class="w0" data-col-seq="2">Экзамен</td><td class="w0" data-col-seq="3"></td><td class="w0" data-col-seq="4">5</td><td class="w0" data-col-seq="5">180</td><td class="w0" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w0" data-key="2"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">3</td><td class="w0" data-col-seq="1">Иностранный язык</td><td class="w0" data-col-seq="2">Зачет</td><td class="w0" data-col-seq="3"></td><td class="w0" data-col-seq="4">2</td><td class="w0" data-col-seq="5">72</td><td class="w0" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w0" data-key="3"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">4</td><td class="w0" data-col-seq="1">История России</td><td class="w0" data-col-seq="2">Зачет</td><td class="w0" data-col-seq="3">Зачтено</td><td class="w0" data-col-seq="4">2</td><td class="w0" data-col-seq="5">72</td><td class="w0" data-col-seq="6">25.12.2026</td></tr>
+<tr class="font-weight-bold w0" data-key="4"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">5</td><td class="w0" data-col-seq="1">Математика</td><td class="w0" data-col-seq="2">Экзамен</td><td class="w0" data-col-seq="3"></td><td class="w0" data-col-seq="4">5</td><td class="w0" data-col-seq="5">180</td><td class="w0" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w0" data-key="5"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">6</td><td class="w0" data-col-seq="1">Основы российской государственности</td><td class="w0" data-col-seq="2">Дифференцированный зачет</td><td class="w0" data-col-seq="3"></td><td class="w0" data-col-seq="4">2</td><td class="w0" data-col-seq="5">72</td><td class="w0" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w0" data-key="6"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">7</td><td class="w0" data-col-seq="1">Русский язык и культура речи</td><td class="w0" data-col-seq="2">Зачет</td><td class="w0" data-col-seq="3">Зачтено</td><td class="w0" data-col-seq="4">2</td><td class="w0" data-col-seq="5">72</td><td class="w0" data-col-seq="6">29.12.2026</td></tr>
+<tr class="font-weight-bold w0" data-key="7"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">8</td><td class="w0" data-col-seq="1">Современные технологии поиска и обработки информации</td><td class="w0" data-col-seq="2">Зачет</td><td class="w0" data-col-seq="3">Не зачтено</td><td class="w0" data-col-seq="4">3</td><td class="w0" data-col-seq="5">108</td><td class="w0" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w0" data-key="8"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">9</td><td class="w0" data-col-seq="1">Физическая культура и спорт</td><td class="w0" data-col-seq="2">Зачет</td><td class="w0" data-col-seq="3">Зачтено</td><td class="w0" data-col-seq="4">1</td><td class="w0" data-col-seq="5">36</td><td class="w0" data-col-seq="6">21.12.2026</td></tr>
+<tr class="font-weight-bold w0" data-key="9"><td class="kv-align-center kv-align-middle w0" style="width:50px;" data-col-seq="0">10</td><td class="w0" data-col-seq="1">Экономическая теория</td><td class="w0" data-col-seq="2">Экзамен</td><td class="w0" data-col-seq="3"></td><td class="w0" data-col-seq="4">5</td><td class="w0" data-col-seq="5">180</td><td class="w0" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                                                            <div id="tab-0-1" class="tab-pane fade in">
+                                
+                                <div id="w2" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_a0e67a45" data-krajee-ps="ps_w2_container"><div class="rc-handle-container" style="width: 0px;"></div><div id="w2-container" class="table-responsive kv-grid-container"><table id="grade_table-2" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w2">
+<tr><th class="kv-align-center kv-align-middle" style="width:50px;" data-col-seq="0">#</th><th data-col-seq="1">Предмет</th><th data-col-seq="2">Вид контроля</th><th data-col-seq="3">Оценка</th><th data-col-seq="4">ЗЕТ</th><th data-col-seq="5">Часы</th><th data-col-seq="6">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w2" data-key="0"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">1</td><td class="w2" data-col-seq="1">Инклюзивная компетентность в социальной и профессиональной сферах</td><td class="w2" data-col-seq="2">Зачет</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">2</td><td class="w2" data-col-seq="5">72</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="1"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">2</td><td class="w2" data-col-seq="1">Иностранный язык</td><td class="w2" data-col-seq="2">Зачет</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">2</td><td class="w2" data-col-seq="5">72</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="2"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">3</td><td class="w2" data-col-seq="1">Информационные технологии в профессиональной деятельности</td><td class="w2" data-col-seq="2">Зачет</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">4</td><td class="w2" data-col-seq="5">144</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="3"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">4</td><td class="w2" data-col-seq="1">История России</td><td class="w2" data-col-seq="2">Экзамен</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">2</td><td class="w2" data-col-seq="5">72</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="4"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">5</td><td class="w2" data-col-seq="1">Коммуникативная  компетентность  в  деловом взаимодействии</td><td class="w2" data-col-seq="2">Зачет</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">3</td><td class="w2" data-col-seq="5">108</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="5"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">6</td><td class="w2" data-col-seq="1">Математические методы в профессиональной деятельности</td><td class="w2" data-col-seq="2">Экзамен</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">6</td><td class="w2" data-col-seq="5">216</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="6"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">7</td><td class="w2" data-col-seq="1">Основы коммуникативных технологий</td><td class="w2" data-col-seq="2">Зачет</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">3</td><td class="w2" data-col-seq="5">108</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="7"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">8</td><td class="w2" data-col-seq="1">Физическая культура и спорт</td><td class="w2" data-col-seq="2">Зачет</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">1</td><td class="w2" data-col-seq="5">36</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="8"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">9</td><td class="w2" data-col-seq="1">Экономическая география и регионалистика</td><td class="w2" data-col-seq="2">Экзамен</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">3</td><td class="w2" data-col-seq="5">108</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="9"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">10</td><td class="w2" data-col-seq="1">Экономическая теория</td><td class="w2" data-col-seq="2">Курсовая работа</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">7</td><td class="w2" data-col-seq="5">252</td><td class="w2" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w2" data-key="10"><td class="kv-align-center kv-align-middle w2" style="width:50px;" data-col-seq="0">11</td><td class="w2" data-col-seq="1">Экономическая теория</td><td class="w2" data-col-seq="2">Экзамен</td><td class="w2" data-col-seq="3"></td><td class="w2" data-col-seq="4">7</td><td class="w2" data-col-seq="5">252</td><td class="w2" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                                                                                <div id="tab-0-2" class="tab-pane fade in">
+                                
+                                <div id="w4" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_dc1bb628" data-krajee-ps="ps_w4_container"><div class="rc-handle-container" style="width: 0px;"></div><div id="w4-container" class="table-responsive kv-grid-container"><table id="grade_table-3" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w4">
+<tr><th class="kv-align-center kv-align-middle" style="width:50px;" data-col-seq="0">#</th><th data-col-seq="1">Предмет</th><th data-col-seq="2">Вид контроля</th><th data-col-seq="3">Оценка</th><th data-col-seq="4">ЗЕТ</th><th data-col-seq="5">Часы</th><th data-col-seq="6">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w4" data-key="0"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">1</td><td class="w4" data-col-seq="1">Аналитическое обеспечение финансовых вычислений</td><td class="w4" data-col-seq="2">Экзамен</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="1"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">2</td><td class="w4" data-col-seq="1">Иностранный язык</td><td class="w4" data-col-seq="2">Зачет</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">2</td><td class="w4" data-col-seq="5">72</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="2"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">3</td><td class="w4" data-col-seq="1">Информационные технологии в профессиональной деятельности</td><td class="w4" data-col-seq="2">Экзамен</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="3"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">4</td><td class="w4" data-col-seq="1">Оздоровительная физическая культура</td><td class="w4" data-col-seq="2">Зачет</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">0</td><td class="w4" data-col-seq="5">84</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="4"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">5</td><td class="w4" data-col-seq="1">Право</td><td class="w4" data-col-seq="2">Зачет</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="5"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">6</td><td class="w4" data-col-seq="1">Прикладная физическая культура</td><td class="w4" data-col-seq="2">Зачет</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">0</td><td class="w4" data-col-seq="5">84</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="6"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">7</td><td class="w4" data-col-seq="1">Статистика</td><td class="w4" data-col-seq="2">Зачет</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="7"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">8</td><td class="w4" data-col-seq="1">Теория менеджмента</td><td class="w4" data-col-seq="2">Экзамен</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="8"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">9</td><td class="w4" data-col-seq="1">Финансово-экономические вычисления</td><td class="w4" data-col-seq="2">Экзамен</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="9"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">10</td><td class="w4" data-col-seq="1">Финансы</td><td class="w4" data-col-seq="2">Зачет</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="10"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">11</td><td class="w4" data-col-seq="1">Фондовый рынок и биржевая аналитика</td><td class="w4" data-col-seq="2">Экзамен</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w4" data-key="11"><td class="kv-align-center kv-align-middle w4" style="width:50px;" data-col-seq="0">12</td><td class="w4" data-col-seq="1">Экономика организации (предприятия)</td><td class="w4" data-col-seq="2">Зачет</td><td class="w4" data-col-seq="3"></td><td class="w4" data-col-seq="4">3</td><td class="w4" data-col-seq="5">108</td><td class="w4" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                                                                                                    <div id="tab-0-3" class="tab-pane fade in">
+                                
+                                <div id="w6" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_1bff1884" data-krajee-ps="ps_w6_container"><div class="rc-handle-container" style="width: 0px;"></div><div id="w6-container" class="table-responsive kv-grid-container"><table id="grade_table-4" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w6">
+<tr><th class="kv-align-center kv-align-middle" style="width:50px;" data-col-seq="0">#</th><th data-col-seq="1">Предмет</th><th data-col-seq="2">Вид контроля</th><th data-col-seq="3">Оценка</th><th data-col-seq="4">ЗЕТ</th><th data-col-seq="5">Часы</th><th data-col-seq="6">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w6" data-key="0"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">1</td><td class="w6" data-col-seq="1">Бухгалтерский учет</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">3</td><td class="w6" data-col-seq="5">108</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="1"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">2</td><td class="w6" data-col-seq="1">Иностранный язык</td><td class="w6" data-col-seq="2">Экзамен</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">3</td><td class="w6" data-col-seq="5">108</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="2"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">3</td><td class="w6" data-col-seq="1">Институциональная экономика</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">3</td><td class="w6" data-col-seq="5">108</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="3"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">4</td><td class="w6" data-col-seq="1">Маркетинг</td><td class="w6" data-col-seq="2">Экзамен</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">3</td><td class="w6" data-col-seq="5">108</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="4"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">5</td><td class="w6" data-col-seq="1">Оздоровительная физическая культура</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">0</td><td class="w6" data-col-seq="5">84</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="5"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">6</td><td class="w6" data-col-seq="1">Основы управления проектами</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">2</td><td class="w6" data-col-seq="5">72</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="6"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">7</td><td class="w6" data-col-seq="1">Основы экономического анализа</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">2</td><td class="w6" data-col-seq="5">72</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="7"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">8</td><td class="w6" data-col-seq="1">Прикладная физическая культура</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">0</td><td class="w6" data-col-seq="5">84</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="8"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">9</td><td class="w6" data-col-seq="1">Социально-экономическая статистика</td><td class="w6" data-col-seq="2">Экзамен</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">4</td><td class="w6" data-col-seq="5">144</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="9"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">10</td><td class="w6" data-col-seq="1">Учебная практика (ознакомительная практика)</td><td class="w6" data-col-seq="2">Дифференцированный зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">3</td><td class="w6" data-col-seq="5">108</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="10"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">11</td><td class="w6" data-col-seq="1">Философия</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">2</td><td class="w6" data-col-seq="5">72</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="11"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">12</td><td class="w6" data-col-seq="1">Финансы</td><td class="w6" data-col-seq="2">Курсовая работа</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">4</td><td class="w6" data-col-seq="5">144</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="12"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">13</td><td class="w6" data-col-seq="1">Финансы</td><td class="w6" data-col-seq="2">Экзамен</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">4</td><td class="w6" data-col-seq="5">144</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="13"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">14</td><td class="w6" data-col-seq="1">Эконометрика</td><td class="w6" data-col-seq="2">Зачет</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">2</td><td class="w6" data-col-seq="5">72</td><td class="w6" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w6" data-key="14"><td class="kv-align-center kv-align-middle w6" style="width:50px;" data-col-seq="0">15</td><td class="w6" data-col-seq="1">Экономика организации (предприятия)</td><td class="w6" data-col-seq="2">Экзамен</td><td class="w6" data-col-seq="3"></td><td class="w6" data-col-seq="4">3</td><td class="w6" data-col-seq="5">108</td><td class="w6" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                                                                                                                                                                <div id="tab-0-4" class="tab-pane fade in">
+                                
+                                <div id="w8" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_32e09fa3" data-krajee-ps="ps_w8_container"><div class="rc-handle-container" style="width: 0px;"></div><div id="w8-container" class="table-responsive kv-grid-container"><table id="grade_table-5" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w8">
+<tr><th class="kv-align-center kv-align-middle" style="width:50px;" data-col-seq="0">#</th><th data-col-seq="1">Предмет</th><th data-col-seq="2">Вид контроля</th><th data-col-seq="3">Оценка</th><th data-col-seq="4">ЗЕТ</th><th data-col-seq="5">Часы</th><th data-col-seq="6">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w8" data-key="0"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">1</td><td class="w8" data-col-seq="1">Анализ конкурентоспособности</td><td class="w8" data-col-seq="2">Экзамен</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">3</td><td class="w8" data-col-seq="5">108</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="1"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">2</td><td class="w8" data-col-seq="1">Бухгалтерский (финансовый) учет</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">2</td><td class="w8" data-col-seq="5">72</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="2"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">3</td><td class="w8" data-col-seq="1">Деловые и бизнес-коммуникации</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">2</td><td class="w8" data-col-seq="5">72</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="3"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">4</td><td class="w8" data-col-seq="1">Корпоративные финансы</td><td class="w8" data-col-seq="2">Экзамен</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">3</td><td class="w8" data-col-seq="5">108</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="4"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">5</td><td class="w8" data-col-seq="1">Межкультурные деловые коммуникации</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">2</td><td class="w8" data-col-seq="5">72</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="5"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">6</td><td class="w8" data-col-seq="1">Методология и методика научного исследования (научный семинар)</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">2</td><td class="w8" data-col-seq="5">72</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="6"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">7</td><td class="w8" data-col-seq="1">Моделирование финансовых решений</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">3</td><td class="w8" data-col-seq="5">108</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="7"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">8</td><td class="w8" data-col-seq="1">Налоги и налогообложение</td><td class="w8" data-col-seq="2">Экзамен</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">4</td><td class="w8" data-col-seq="5">144</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="8"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">9</td><td class="w8" data-col-seq="1">Прикладные программы и системы в профессиональной деятельности</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">2</td><td class="w8" data-col-seq="5">72</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="9"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">10</td><td class="w8" data-col-seq="1">Прикладные профессиональные программы</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">2</td><td class="w8" data-col-seq="5">72</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="10"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">11</td><td class="w8" data-col-seq="1">Управленческий учет и ценообразование</td><td class="w8" data-col-seq="2">Экзамен</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">3</td><td class="w8" data-col-seq="5">108</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="11"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">12</td><td class="w8" data-col-seq="1">Финансовое планирование и бюджетирование в проектной деятельности</td><td class="w8" data-col-seq="2">Зачет</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">2</td><td class="w8" data-col-seq="5">72</td><td class="w8" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w8" data-key="12"><td class="kv-align-center kv-align-middle w8" style="width:50px;" data-col-seq="0">13</td><td class="w8" data-col-seq="1">Эконометрика</td><td class="w8" data-col-seq="2">Экзамен</td><td class="w8" data-col-seq="3"></td><td class="w8" data-col-seq="4">3</td><td class="w8" data-col-seq="5">108</td><td class="w8" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                                                                                                                        <div id="tab-0-5" class="tab-pane fade in">
+                                
+                                <div id="w10" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_8c219e36" data-krajee-ps="ps_w10_container"><div class="rc-handle-container" style="width: 0px;"></div><div id="w10-container" class="table-responsive kv-grid-container"><table id="grade_table-6" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w10">
+<tr><th class="kv-align-center kv-align-middle" style="width:50px;" data-col-seq="0">#</th><th data-col-seq="1">Предмет</th><th data-col-seq="2">Вид контроля</th><th data-col-seq="3">Оценка</th><th data-col-seq="4">ЗЕТ</th><th data-col-seq="5">Часы</th><th data-col-seq="6">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w10" data-key="0"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">1</td><td class="w10" data-col-seq="1">Бухгалтерский (финансовый) учет</td><td class="w10" data-col-seq="2">Экзамен</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">3</td><td class="w10" data-col-seq="5">108</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="1"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">2</td><td class="w10" data-col-seq="1">Валютно-кредитные и финансовые отношения</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">2</td><td class="w10" data-col-seq="5">72</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="2"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">3</td><td class="w10" data-col-seq="1">Деловой иностранный язык в профессиональной деятельности</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">2</td><td class="w10" data-col-seq="5">72</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="3"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">4</td><td class="w10" data-col-seq="1">Деньги, кредит, банки</td><td class="w10" data-col-seq="2">Экзамен</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">4</td><td class="w10" data-col-seq="5">144</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="4"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">5</td><td class="w10" data-col-seq="1">Иностранный язык в профессиональной деятельности</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">2</td><td class="w10" data-col-seq="5">72</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="5"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">6</td><td class="w10" data-col-seq="1">Комплексный анализ финансово-хозяйственной деятельности</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">3</td><td class="w10" data-col-seq="5">108</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="6"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">7</td><td class="w10" data-col-seq="1">Методы принятия управленческих решений</td><td class="w10" data-col-seq="2">Экзамен</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">3</td><td class="w10" data-col-seq="5">108</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="7"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">8</td><td class="w10" data-col-seq="1">Оздоровительная физическая культура</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">0</td><td class="w10" data-col-seq="5">66</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="8"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">9</td><td class="w10" data-col-seq="1">Планирование на предприятии</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">3</td><td class="w10" data-col-seq="5">108</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="9"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">10</td><td class="w10" data-col-seq="1">Прикладная физическая культура</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">0</td><td class="w10" data-col-seq="5">66</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="10"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">11</td><td class="w10" data-col-seq="1">Производственная практика (технологическая (проектно-технологическая) практика)</td><td class="w10" data-col-seq="2">Дифференцированный зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">3</td><td class="w10" data-col-seq="5">108</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="11"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">12</td><td class="w10" data-col-seq="1">Риск-менеджмент</td><td class="w10" data-col-seq="2">Экзамен</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">3</td><td class="w10" data-col-seq="5">108</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="12"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">13</td><td class="w10" data-col-seq="1">Системы искусственного интеллекта</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">2</td><td class="w10" data-col-seq="5">72</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="13"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">14</td><td class="w10" data-col-seq="1">Финансовое планирование</td><td class="w10" data-col-seq="2">Зачет</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">2</td><td class="w10" data-col-seq="5">72</td><td class="w10" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w10" data-key="14"><td class="kv-align-center kv-align-middle w10" style="width:50px;" data-col-seq="0">15</td><td class="w10" data-col-seq="1">Финансовый менеджмент</td><td class="w10" data-col-seq="2">Экзамен</td><td class="w10" data-col-seq="3"></td><td class="w10" data-col-seq="4">3</td><td class="w10" data-col-seq="5">108</td><td class="w10" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                                                                                                                                                                <div id="tab-0-6" class="tab-pane fade in">
+                                
+                                <div id="w12" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_20810ea7" data-krajee-ps="ps_w12_container"><div class="rc-handle-container" style="width: 0px;"></div><div id="w12-container" class="table-responsive kv-grid-container"><table id="grade_table-7" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w12">
+<tr><th class="kv-align-center kv-align-middle" style="width:50px;" data-col-seq="0">#</th><th data-col-seq="1">Предмет</th><th data-col-seq="2">Вид контроля</th><th data-col-seq="3">Оценка</th><th data-col-seq="4">ЗЕТ</th><th data-col-seq="5">Часы</th><th data-col-seq="6">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w12" data-key="0"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">1</td><td class="w12" data-col-seq="1">Анализ и диагностика банкротства</td><td class="w12" data-col-seq="2">Экзамен</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="1"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">2</td><td class="w12" data-col-seq="1">Аудит</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="2"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">3</td><td class="w12" data-col-seq="1">Банковская аналитика</td><td class="w12" data-col-seq="2">Экзамен</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="3"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">4</td><td class="w12" data-col-seq="1">Банковская деятельность</td><td class="w12" data-col-seq="2">Экзамен</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="4"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">5</td><td class="w12" data-col-seq="1">Деловой иностранный язык в профессиональной деятельности</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">2</td><td class="w12" data-col-seq="5">72</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="5"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">6</td><td class="w12" data-col-seq="1">Иностранный язык в профессиональной деятельности</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">2</td><td class="w12" data-col-seq="5">72</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="6"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">7</td><td class="w12" data-col-seq="1">Комплексный анализ финансово-хозяйственной деятельности</td><td class="w12" data-col-seq="2">Экзамен</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">4</td><td class="w12" data-col-seq="5">144</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="7"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">8</td><td class="w12" data-col-seq="1">Нормативно-правовые аспекты проектов</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">2</td><td class="w12" data-col-seq="5">72</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="8"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">9</td><td class="w12" data-col-seq="1">Оздоровительная физическая культура</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">0</td><td class="w12" data-col-seq="5">66</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="9"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">10</td><td class="w12" data-col-seq="1">Оценка бизнеса и управление стоимостью</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="10"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">11</td><td class="w12" data-col-seq="1">Оценочная деятельность</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="11"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">12</td><td class="w12" data-col-seq="1">Прикладная физическая культура</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">0</td><td class="w12" data-col-seq="5">66</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="12"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">13</td><td class="w12" data-col-seq="1">Управление инвестиционными проектами</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="13"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">14</td><td class="w12" data-col-seq="1">Управленческий учет</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">2</td><td class="w12" data-col-seq="5">72</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="14"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">15</td><td class="w12" data-col-seq="1">Финансовое моделирование бизнес-процессов</td><td class="w12" data-col-seq="2">Экзамен</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">4</td><td class="w12" data-col-seq="5">144</td><td class="w12" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w12" data-key="15"><td class="kv-align-center kv-align-middle w12" style="width:50px;" data-col-seq="0">16</td><td class="w12" data-col-seq="1">Финансовый контроль и государственный аудит (научный семинар)</td><td class="w12" data-col-seq="2">Зачет</td><td class="w12" data-col-seq="3"></td><td class="w12" data-col-seq="4">3</td><td class="w12" data-col-seq="5">108</td><td class="w12" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                                                                                                                                                                                    <div id="tab-0-7" class="tab-pane fade in">
+                                
+                                <div id="w14" class="grid-view is-bs4 kv-grid-bs4 hide-resize" data-krajee-grid="kvGridInit_b3dafd04" data-krajee-ps="ps_w14_container"><div class="rc-handle-container" style="width: 0px;"></div><div id="w14-container" class="table-responsive kv-grid-container"><table id="grade_table-8" class="table-sm mb-0 kv-grid-table table table-hover table-bordered kv-table-wrap"><thead class="thead-light w14">
+<tr><th class="kv-align-center kv-align-middle" style="width:50px;" data-col-seq="0">#</th><th data-col-seq="1">Предмет</th><th data-col-seq="2">Вид контроля</th><th data-col-seq="3">Оценка</th><th data-col-seq="4">ЗЕТ</th><th data-col-seq="5">Часы</th><th data-col-seq="6">Дата</th></tr>
+</thead>
+<tbody>
+<tr class="font-weight-bold w14" data-key="0"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">1</td><td class="w14" data-col-seq="1">Аудит</td><td class="w14" data-col-seq="2">Курсовая работа</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">3</td><td class="w14" data-col-seq="5">108</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="1"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">2</td><td class="w14" data-col-seq="1">Аудит</td><td class="w14" data-col-seq="2">Экзамен</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">3</td><td class="w14" data-col-seq="5">108</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="2"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">3</td><td class="w14" data-col-seq="1">Международные стандарты финансовой и интегрированной отчетности   (научный семинар)</td><td class="w14" data-col-seq="2">Экзамен</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">2</td><td class="w14" data-col-seq="5">72</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="3"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">4</td><td class="w14" data-col-seq="1">Подготовка к процедуре защиты и защита выпускной квалификационной работы</td><td class="w14" data-col-seq="2">Экзамен</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">6</td><td class="w14" data-col-seq="5">216</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="4"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">5</td><td class="w14" data-col-seq="1">Подготовка к сдаче и сдача государственного экзамена</td><td class="w14" data-col-seq="2">Экзамен</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">3</td><td class="w14" data-col-seq="5">108</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="5"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">6</td><td class="w14" data-col-seq="1">Производственная практика (преддипломная практика)</td><td class="w14" data-col-seq="2">Дифференцированный зачет</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">9</td><td class="w14" data-col-seq="5">324</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="6"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">7</td><td class="w14" data-col-seq="1">Специальные виды аудита (научный семинар)</td><td class="w14" data-col-seq="2">Зачет</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">2</td><td class="w14" data-col-seq="5">72</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="7"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">8</td><td class="w14" data-col-seq="1">Управление проектами цифровой трансформации</td><td class="w14" data-col-seq="2">Зачет</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">3</td><td class="w14" data-col-seq="5">108</td><td class="w14" data-col-seq="6"></td></tr>
+<tr class="font-weight-bold w14" data-key="8"><td class="kv-align-center kv-align-middle w14" style="width:50px;" data-col-seq="0">9</td><td class="w14" data-col-seq="1">Финансовая отчетность и ее анализ</td><td class="w14" data-col-seq="2">Зачет</td><td class="w14" data-col-seq="3"></td><td class="w14" data-col-seq="4">2</td><td class="w14" data-col-seq="5">72</td><td class="w14" data-col-seq="6"></td></tr>
+</tbody></table></div></div>                            </div>
+                                                                                                                                                                                                                            </div>
+            </div>
+                        </div>
+</div>    </div>
+</div>                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="wrapper-inner">
+        <div class="col-12">
+            <p>
+                            </p>
+        </div>
+    </div>
+</footer>
+
+
+    <script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/jquery_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/yii_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/yii.gridView_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/bootstrap.bundle_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/bootstrap-dialog.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/dialog-yii.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/kv-grid-export.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/jquery.resizableColumns.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/client-error-receiver_6XiB.js"></script>
+<!--[if lt IE 9]>
+<script src="/assets/70f4fcb8/dist/html5shiv.min.js"></script>
+<![endif]-->
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/moment-with-locales.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/bootstrap-datetimepicker.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/mobile_friendly_tables_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/jquery.inputmask.bundle.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/application_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/bus_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/jquery.are-you-sure_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/ajaxBtnManager_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/submitBtnManager_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/yii.activeForm_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/activeform.min_6XiB.js"></script>
+<script src="%D0%9B%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B0%D0%B1%D0%B8%D0%BD%D0%B5%D1%82%20%D0%A7%D0%B5%D0%BB%D0%93%D0%A3_files/yii.validation_6XiB.js"></script>
+<script>jQuery(function ($) {
+    var speciality_select=$("#speciality-select");
+    var initialGcId = speciality_select.find('option:selected');
+    if (initialGcId.length > 0){
+        $(".grade-container").hide();
+        $("#"+initialGcId.val()).show();
+    }
+
+    speciality_select.change(function(){
+        var gcId = $("#speciality-select option:selected").val();
+        $(".grade-container").hide();
+        $("#"+gcId).fadeIn();
+    });
+krajeeYiiConfirm('krajeeDialog');
+var kvGridExp_da366585={"gridId":"w0","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_f9af2e03={"filename":"экспорт-таблицы","showHeader":true,"showPageSummary":true,"showFooter":true};
+var kvGridExp_58611d49={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_da366585,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_ac4c4219={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_da366585,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_97df0463={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_da366585,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_da73782d={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_da366585,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_07a24892={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_da366585,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_f5b575f2={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_da366585,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_1d3eca75=function(){
+jQuery('#w0 .export-html').gridexport(kvGridExp_58611d49);jQuery('#w0 .export-csv').gridexport(kvGridExp_ac4c4219);jQuery('#w0 .export-txt').gridexport(kvGridExp_97df0463);jQuery('#w0 .export-xls').gridexport(kvGridExp_da73782d);jQuery('#w0 .export-pdf').gridexport(kvGridExp_07a24892);jQuery('#w0 .export-json').gridexport(kvGridExp_f5b575f2);jQuery('#w0-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_1d3eca75();
+jQuery('#w0').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w0-filters input, #w0-filters select","filterOnFocusOut":true});
+var kvGridExp_63fda0f8={"gridId":"w2","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_080af0da={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_63fda0f8,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_78739365={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_63fda0f8,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_fd323fe8={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_63fda0f8,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_b2611885={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_63fda0f8,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_b922e291={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_63fda0f8,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_0f2c2608={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_63fda0f8,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_a0e67a45=function(){
+jQuery('#w2 .export-html').gridexport(kvGridExp_080af0da);jQuery('#w2 .export-csv').gridexport(kvGridExp_78739365);jQuery('#w2 .export-txt').gridexport(kvGridExp_fd323fe8);jQuery('#w2 .export-xls').gridexport(kvGridExp_b2611885);jQuery('#w2 .export-pdf').gridexport(kvGridExp_b922e291);jQuery('#w2 .export-json').gridexport(kvGridExp_0f2c2608);jQuery('#w2-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_a0e67a45();
+jQuery('#w2').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w2-filters input, #w2-filters select","filterOnFocusOut":true});
+var kvGridExp_a8a1ee7e={"gridId":"w4","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_21a76c07={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_a8a1ee7e,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_fbfde4cd={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_a8a1ee7e,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_ae97b11d={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_a8a1ee7e,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_7901629c={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_a8a1ee7e,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_d1834129={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_a8a1ee7e,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_c29d81f8={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_a8a1ee7e,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_dc1bb628=function(){
+jQuery('#w4 .export-html').gridexport(kvGridExp_21a76c07);jQuery('#w4 .export-csv').gridexport(kvGridExp_fbfde4cd);jQuery('#w4 .export-txt').gridexport(kvGridExp_ae97b11d);jQuery('#w4 .export-xls').gridexport(kvGridExp_7901629c);jQuery('#w4 .export-pdf').gridexport(kvGridExp_d1834129);jQuery('#w4 .export-json').gridexport(kvGridExp_c29d81f8);jQuery('#w4-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_dc1bb628();
+jQuery('#w4').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w4-filters input, #w4-filters select","filterOnFocusOut":true});
+var kvGridExp_116a2b03={"gridId":"w6","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_2798bb42={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_116a2b03,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_d70ca26e={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_116a2b03,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_a135c6fe={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_116a2b03,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_55bb78fb={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_116a2b03,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_a2f5903e={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_116a2b03,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_c3a78b87={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_116a2b03,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_1bff1884=function(){
+jQuery('#w6 .export-html').gridexport(kvGridExp_2798bb42);jQuery('#w6 .export-csv').gridexport(kvGridExp_d70ca26e);jQuery('#w6 .export-txt').gridexport(kvGridExp_a135c6fe);jQuery('#w6 .export-xls').gridexport(kvGridExp_55bb78fb);jQuery('#w6 .export-pdf').gridexport(kvGridExp_a2f5903e);jQuery('#w6 .export-json').gridexport(kvGridExp_c3a78b87);jQuery('#w6-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_1bff1884();
+jQuery('#w6').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w6-filters input, #w6-filters select","filterOnFocusOut":true});
+var kvGridExp_8905b376={"gridId":"w8","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_9c78ce5f={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_8905b376,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_bffcc383={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_8905b376,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_dfdd5ba5={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_8905b376,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_0b3b48af={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_8905b376,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_3c541c6c={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_8905b376,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_a64258c0={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_8905b376,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_32e09fa3=function(){
+jQuery('#w8 .export-html').gridexport(kvGridExp_9c78ce5f);jQuery('#w8 .export-csv').gridexport(kvGridExp_bffcc383);jQuery('#w8 .export-txt').gridexport(kvGridExp_dfdd5ba5);jQuery('#w8 .export-xls').gridexport(kvGridExp_0b3b48af);jQuery('#w8 .export-pdf').gridexport(kvGridExp_3c541c6c);jQuery('#w8 .export-json').gridexport(kvGridExp_a64258c0);jQuery('#w8-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_32e09fa3();
+jQuery('#w8').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w8-filters input, #w8-filters select","filterOnFocusOut":true});
+var kvGridExp_13150fcb={"gridId":"w10","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_c80ae88c={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_13150fcb,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_e25b9c26={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_13150fcb,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_cfad66c1={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_13150fcb,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_40566e82={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_13150fcb,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_bf0780bb={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_13150fcb,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_2be705cb={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_13150fcb,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_8c219e36=function(){
+jQuery('#w10 .export-html').gridexport(kvGridExp_c80ae88c);jQuery('#w10 .export-csv').gridexport(kvGridExp_e25b9c26);jQuery('#w10 .export-txt').gridexport(kvGridExp_cfad66c1);jQuery('#w10 .export-xls').gridexport(kvGridExp_40566e82);jQuery('#w10 .export-pdf').gridexport(kvGridExp_bf0780bb);jQuery('#w10 .export-json').gridexport(kvGridExp_2be705cb);jQuery('#w10-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_8c219e36();
+jQuery('#w10').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w10-filters input, #w10-filters select","filterOnFocusOut":true});
+var kvGridExp_aadecab6={"gridId":"w12","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_3133e662={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_aadecab6,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_c004e4f1={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_aadecab6,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_c53beb6e={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_aadecab6,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_24d09d44={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_aadecab6,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_85c92d5d={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_aadecab6,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_40917462={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_aadecab6,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_20810ea7=function(){
+jQuery('#w12 .export-html').gridexport(kvGridExp_3133e662);jQuery('#w12 .export-csv').gridexport(kvGridExp_c004e4f1);jQuery('#w12 .export-txt').gridexport(kvGridExp_c53beb6e);jQuery('#w12 .export-xls').gridexport(kvGridExp_24d09d44);jQuery('#w12 .export-pdf').gridexport(kvGridExp_85c92d5d);jQuery('#w12 .export-json').gridexport(kvGridExp_40917462);jQuery('#w12-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_20810ea7();
+jQuery('#w12').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w12-filters input, #w12-filters select","filterOnFocusOut":true});
+var kvGridExp_61828430={"gridId":"w14","action":"/gridview/export/download?_referrer=%2Fstudent%2Fgrade","module":"gridview","encoding":"utf-8","bom":1,"target":"_blank","messages":{"allowPopups":"Чтобы скачать файл, отключите блокировку всплывающих окон в вашем браузере.","confirmDownload":"Продолжить?","downloadProgress":"Файл для экспорта генерируется. Пожалуйста, ожидайте...","downloadComplete":"Сейчас начнётся загрузка файла. Пожалуйста, ожидайте..."},"exportConversions":[{"from":"<span class=\"glyphicon glyphicon-ok-sign text-success\" style=\"font-weight:bold\"></span>","to":"Вкл"},{"from":"<span class=\"glyphicon glyphicon-remove-sign text-danger\" style=\"font-weight:bold\"></span>","to":"Выкл"}],"skipExportElements":[".sr-only",".hide"],"showConfirmAlert":true};
+var kvGridExp_4ca91a61={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_61828430,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован HTML файл для загрузки.","config":{"cssFile":["https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css","https://use.fontawesome.com/releases/v5.3.1/css/all.css"]}};
+var kvGridExp_c03cb191={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_61828430,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован CSV файл для загрузки.","config":{"colDelimiter":",","rowDelimiter":"\r\n"}};
+var kvGridExp_b8e20507={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_61828430,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован текстовый файл для загрузки.","config":{"colDelimiter":"\t","rowDelimiter":"\r\n"}};
+var kvGridExp_3cbe5d20={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_61828430,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован EXCEL файл для загрузки.","config":{"worksheet":"ЭкспортPабочийЛист","cssFile":""}};
+var kvGridExp_e594cf11={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_61828430,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован PDF файл для загрузки.","config":{"mode":"UTF-8","format":"A4-L","destination":"D","marginTop":20,"marginBottom":20,"cssInline":".kv-wrap{padding:20px}","methods":{"SetHeader":[{"odd":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}},"even":{"L":{"content":"PDF экспорт таблицы Yii2","font-size":8,"color":"#333333"},"C":{"content":"Экспорт таблицы","font-size":16,"color":"#333333"},"R":{"content":"Сгенерировано: Thu, 24-Dec-2026","font-size":8,"color":"#333333"}}}],"SetFooter":[{"odd":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true},"even":{"L":{"content":"© Krajee Yii2 Расширения","font-size":8,"font-style":"B","color":"#999999"},"R":{"content":"[ {PAGENO} ]","font-size":10,"font-style":"B","font-family":"serif","color":"#333333"},"line":true}}]},"options":{"title":"Экспорт таблицы","subject":"PDF сгенерирован расширением kartik-v/yii2-grid","keywords":"krajee, grid, сетка, export, экспорт, yii2-grid, pdf"},"contentBefore":"","contentAfter":""}};
+var kvGridExp_2ce476bb={"dialogLib":"krajeeDialog","gridOpts":kvGridExp_61828430,"genOpts":kvGridExp_f9af2e03,"alertMsg":"Будет сгенерирован JSON файл для загрузки.","config":{"colHeads":[],"slugColHeads":false,"jsonReplacer":function(k,v){return typeof(v)==='string'?$.trim(v):v},"indentSpace":4}};
+var kvGridInit_b3dafd04=function(){
+jQuery('#w14 .export-html').gridexport(kvGridExp_4ca91a61);jQuery('#w14 .export-csv').gridexport(kvGridExp_c03cb191);jQuery('#w14 .export-txt').gridexport(kvGridExp_b8e20507);jQuery('#w14 .export-xls').gridexport(kvGridExp_3cbe5d20);jQuery('#w14 .export-pdf').gridexport(kvGridExp_e594cf11);jQuery('#w14 .export-json').gridexport(kvGridExp_2ce476bb);jQuery('#w14-container').resizableColumns('destroy').resizableColumns({"store":null,"resizeFromBody":false});
+};
+kvGridInit_b3dafd04();
+jQuery('#w14').yiiGridView({"filterUrl":"\/student\/grade?_referrer=%2Fstudent%2Findex","filterSelector":"#w14-filters input, #w14-filters select","filterOnFocusOut":true});
+var $el=jQuery("#client-error-receiver .kv-hint-special");if($el.length){$el.each(function(){$(this).activeFieldHint()});}kvBs4InitForm();
+jQuery('#client-error-receiver').yiiActiveForm([{"id":"clienterrorreceiver-error_message","name":"error_message","container":".field-clienterrorreceiver-error_message","input":"#clienterrorreceiver-error_message","error":".invalid-feedback","validate":function (attribute, value, messages, deferred, $form) {yii.validation.string(value, messages, {"message":"Значение «Error Message» должно быть строкой.","skipOnEmpty":1});}}], []);
+});</script>
+
+
+</body></html>
